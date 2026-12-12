@@ -1,0 +1,218 @@
+```html
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Biblioteca Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio">✦ Mi Biblioteca</a>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#biblioteca">Mis libros</a>
+    <a href="#editor">Crear libro</a>
+    <a href="#compartir">Compartir</a>
+    <a href="#musica">Música</a>
+  </nav>
+</header>
+
+<main id="app">
+  <section class="hero" id="inicio">
+    <div>
+      <small>TU MUNDO DE HISTORIAS</small>
+      <h1>Cada historia merece su propio mundo.</h1>
+      <p>Crea libros, escribe capítulos, lee como si tuvieras un libro entre las manos y comparte tus historias.</p>
+      <a class="btn mainbtn" href="#editor">＋ Crear mi libro</a>
+    </div>
+    <div class="heroicon">📖</div>
+  </section>
+
+  <section class="section" id="biblioteca">
+    <div class="heading">
+      <div><small>TU COLECCIÓN</small><h2>Mis libros</h2></div>
+      <span id="count">0 libros</span>
+    </div>
+    <div id="books" class="books"></div>
+    <p id="empty" class="empty">Todavía no tienes libros. ¡Crea tu primera historia!</p>
+  </section>
+
+  <section class="section" id="editor">
+    <div class="heading">
+      <div><small>TALLER DE ESCRITURA</small><h2 id="editorTitle">Crear un libro</h2></div>
+    </div>
+
+    <form id="bookForm" class="panel">
+      <input id="bookId" type="hidden">
+      <div class="two">
+        <label>Título
+          <input id="title" required maxlength="100" placeholder="Título del libro">
+        </label>
+        <label>Autor
+          <input id="author" required placeholder="Nombre del autor">
+        </label>
+      </div>
+      <label>Descripción
+        <textarea id="description" rows="3"></textarea>
+      </label>
+      <label>Portada
+        <input id="cover" type="file" accept="image/*">
+      </label>
+      <img id="coverPreview" class="preview hide" alt="Portada">
+      <div class="actions">
+        <button class="btn mainbtn">Guardar libro</button>
+        <button class="btn soft" type="button" id="clearBook">Limpiar</button>
+      </div>
+    </form>
+
+    <div id="chapterPanel" class="panel hide">
+      <div class="heading">
+        <h2>Capítulos</h2>
+        <button class="btn mainbtn" id="newChapter" type="button">＋ Nuevo capítulo</button>
+      </div>
+      <p id="selectedBook" class="muted"></p>
+      <div id="chapters"></div>
+      <hr>
+      <h3 id="chapterHeading">Escribir capítulo</h3>
+      <input id="chapterId" type="hidden">
+      <label>Título del capítulo
+        <input id="chapterTitle" placeholder="Capítulo 1: El comienzo">
+      </label>
+      <div class="toolbar">
+        <button type="button" data-format="bold"><b>B</b></button>
+        <button type="button" data-format="italic"><i>I</i></button>
+        <button type="button" data-format="underline"><u>U</u></button>
+        <button type="button" id="apa">Sangría APA básica</button>
+      </div>
+      <label>Contenido
+        <textarea id="content" rows="14" placeholder="Escribe aquí tu historia..."></textarea>
+      </label>
+      <div class="actions">
+        <button class="btn mainbtn" type="button" id="saveChapter">Guardar capítulo</button>
+        <button class="btn soft" type="button" id="cancelChapter">Cancelar</button>
+      </div>
+
+      <div class="assistant">
+        <h3>✧ Asistente de escritura</h3>
+        <p class="muted">Pega un fragmento y recibe sugerencias automáticas.</p>
+        <textarea id="assistantText" rows="4" placeholder="Escribe o pega tu fragmento..."></textarea>
+        <button class="btn mainbtn" id="review" type="button">Opinar sobre mi texto</button>
+        <div id="assistantResult" class="reply hide"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compartir">
+    <div class="heading">
+      <div><small>LECTORES Y AUTORES</small><h2>Compartir libros</h2></div>
+    </div>
+    <div class="twopanels">
+      <div class="panel">
+        <div class="big">🔑</div>
+        <h3>Crear código</h3>
+        <label>Selecciona un libro
+          <select id="shareBook"><option value="">Selecciona un libro</option></select>
+        </label>
+        <button class="btn mainbtn wide" id="createCode" type="button">Crear código de acceso</button>
+        <div id="shareResult" class="hide">
+          <label>Código
+            <div class="copy">
+              <input id="codeOut" readonly>
+              <button class="btn soft" id="copyCode" type="button">Copiar</button>
+            </div>
+          </label>
+          <label>Enlace
+            <div class="copy">
+              <input id="linkOut" readonly>
+              <button class="btn soft" id="copyLink" type="button">Copiar</button>
+            </div>
+          </label>
+          <p class="muted tiny">En esta versión local, el código funciona en el mismo navegador. Para compartir entre dispositivos necesitas conectar una base de datos en línea.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="big">📚</div>
+        <h3>Ingresar código</h3>
+        <label>Código de acceso
+          <input id="codeIn" placeholder="LIB-ABC123">
+        </label>
+        <button class="btn mainbtn wide" id="openCode" type="button">Abrir libro</button>
+        <p id="codeMessage" class="muted"></p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Mis códigos</h3>
+      <div id="myCodes" class="chapterlist muted">Todavía no has creado códigos.</div>
+    </div>
+  </section>
+
+  <section class="section" id="musica">
+    <div class="heading">
+      <div><small>AMBIENTE DE ESCRITURA</small><h2>Música para escribir</h2></div>
+    </div>
+    <div class="panel">
+      <label>Subir audio desde tu dispositivo
+        <input id="audioFile" type="file" accept="audio/*">
+      </label>
+      <audio id="audio" controls></audio>
+      <label>O abrir un enlace de YouTube
+        <input id="youtube" type="url" placeholder="https://www.youtube.com/watch?v=...">
+      </label>
+      <button class="btn soft" id="openYoutube" type="button">Abrir YouTube</button>
+    </div>
+  </section>
+</main>
+
+<main id="reader" class="reader hide">
+  <div class="readerbar">
+    <button class="btn soft" id="back">← Volver a biblioteca</button>
+    <div class="actions">
+      <button class="btn soft" id="listen">▶ Escuchar</button>
+      <button class="btn soft" id="stop">■ Detener</button>
+      <button class="btn soft" id="pdf">Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <div class="readertitle">
+    <small>SALA DE LECTURA</small>
+    <h1 id="readTitle"></h1>
+    <p id="readAuthor" class="muted"></p>
+    <p id="readDescription" class="muted"></p>
+  </div>
+
+  <div class="bookstage">
+    <button class="turn" id="prev">‹</button>
+    <div class="openbook">
+      <article class="page">
+        <div id="leftText" class="pagetext"></div>
+        <span id="leftNo" class="pageno"></span>
+      </article>
+      <article class="page">
+        <div id="rightText" class="pagetext"></div>
+        <span id="rightNo" class="pageno"></span>
+      </article>
+    </div>
+    <button class="turn" id="next">›</button>
+  </div>
+
+  <div class="readercontrols">
+    <button class="btn soft" id="prevChapter">Capítulo anterior</button>
+    <span id="pageInfo" class="muted"></span>
+    <button class="btn soft" id="nextChapter">Siguiente capítulo</button>
+  </div>
+
+  <label class="chapterselect">Seleccionar capítulo
+    <select id="readChapter"></select>
+  </label>
+  <p class="muted tiny center">Haz clic en las hojas laterales o utiliza las flechas del teclado para pasar de página.</p>
+  <div id="printArea" class="printarea"></div>
+</main>
+
+<footer>Mi Biblioteca Digital · Tus historias merecen ser leídas.</footer>
+<script src="script.js"></script>
+</body>
+</html>
